@@ -12,34 +12,51 @@
 <link rel="stylesheet" href="style.css">
 <script src="game.js" defer></script>
 <script src="hub.js" defer></script>
+<script src="launcher.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="./" aria-label="Math Arena Kids, início"><span class="brand-mark">✦</span><span>MATH ARENA <b>KIDS</b></span></a>
-  <div class="top-actions"><button id="soundToggle" class="round" aria-label="Desativar voz e efeitos" title="Voz e efeitos">🔊</button></div>
-</header>
-<main id="menu" class="menu">
-  <div class="hero">
-    <section class="intro">
-      <span class="eyebrow">INFANTIL 1 · 10 FASES</span>
-      <h1>Uma floresta<br>de <em>descobertas!</em></h1>
-      <p>Escolha seu amigo, explore a vila e descubra dois mundos de aventuras.</p>
-      <label class="grade-label" for="grade">Etapa escolar</label>
-      <select id="grade"><option>Infantil 1</option><option disabled>Infantil 2 — 15 fases planejadas</option><option disabled>Infantil 3 — 20 fases planejadas</option><option disabled>Infantil 4 — 25 fases planejadas</option><option disabled>Infantil 5 — 30 fases planejadas</option><option disabled>1º ano — em breve</option><option disabled>2º ano — em breve</option><option disabled>3º ano — em breve</option><option disabled>4º ano — em breve</option><option disabled>5º ano — em breve</option></select>
-      <button class="primary big" id="chooseLevel">Explorar a vila <span>➜</span></button>
-      <button id="quickLevels" class="ghost direct-levels">Escolher fase diretamente</button>
-      <small>Sem pressa, sem perder vidas. Aprenda brincando!</small>
-    </section>
-    <section class="roster" aria-labelledby="roster-title">
-      <div class="section-head"><h2 id="roster-title">Escolha seu explorador</h2><span id="selectionLabel" class="selected-label">✓ Bolt</span></div>
-      <div id="characters" class="characters"></div>
-    </section>
+<main id="menu" class="menu console-launcher" data-stage="title">
+  <div class="launch-landscape" aria-hidden="true"></div>
+  <canvas id="launcherCanvas" class="launcher-canvas" aria-hidden="true"></canvas>
+  <div class="launch-vignette" aria-hidden="true"></div>
+  <div class="launch-tools">
+    <button id="launchBack" type="button" class="launcher-icon" hidden aria-label="Voltar" title="Voltar">❮</button>
+    <div class="launch-tools-right">
+      <button id="soundToggle" type="button" class="launcher-icon" aria-label="Desativar voz e efeitos" title="Voz e efeitos">🔊</button>
+      <button id="launchFullscreen" type="button" class="launcher-icon" aria-label="Tela cheia" title="Tela cheia">⛶</button>
+      <button id="install" type="button" class="launcher-icon install-icon" aria-label="Instalar jogo" title="Instalar jogo" hidden>↓</button>
+    </div>
   </div>
-  <section id="worlds" class="worlds" hidden>
-    <div class="section-head"><h2>Escolha uma aventura</h2><button id="backCharacters" class="ghost">← Personagens</button></div>
+  <section id="launchTitle" class="launch-title">
+    <div class="title-content">
+      <div class="game-logo" aria-label="Math Arena Kids">
+        <span class="logo-math">MATH</span><span class="logo-arena">ARENA</span><span class="logo-kids">KIDS</span>
+      </div>
+      <div class="title-caption">Aventuras que ensinam</div>
+      <button id="launchStart" type="button" class="console-start"> <span>▶</span> JOGAR</button>
+      <div class="title-hint">Pressione Enter ou toque para começar</div>
+    </div>
+  </section>
+  <section id="launchSelect" class="launch-select" hidden aria-labelledby="roster-title">
+    <div class="select-heading"><h1 id="roster-title">ESCOLHA SEU EXPLORADOR</h1><span>Infantil 1</span></div>
+    <div class="select-navigation">
+      <button id="previousAnimal" class="carousel-arrow" aria-label="Explorador anterior">❮</button>
+      <button id="nextAnimal" class="carousel-arrow" aria-label="Próximo explorador">❯</button>
+    </div>
+    <div class="select-footer">
+      <div class="chosen-character"><span id="selectionLabel">Bolt</span><span id="selectionSpecies">Cachorro</span></div>
+      <div id="characters" class="characters console-roster" role="group" aria-label="Dez exploradores"></div>
+      <div class="launch-actions">
+        <button id="startAdventure" class="console-start"><span>▶</span> JOGAR</button>
+        <button id="chooseLevel" class="console-secondary"><span>🏡</span> Vila</button>
+        <button id="quickLevels" class="console-secondary"><span>★</span> Fases</button>
+      </div>
+    </div>
+  </section>
+  <section id="worlds" class="worlds console-worlds" hidden>
+    <div class="section-head"><h2>ESCOLHA UMA AVENTURA</h2><button id="backCharacters" class="console-secondary">❮ Exploradores</button></div>
     <div id="worldProgress" class="world-progress" aria-live="polite"></div><div id="levelCards" class="world-list"></div>
   </section>
-  <footer><span>Math Arena Kids</span><span>Aprender é uma aventura.</span><button id="install" class="ghost" hidden>Instalar jogo</button></footer>
 </main>
 <main id="hub" class="play hub" hidden>
   <div class="game-top hub-top">

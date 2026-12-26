@@ -77,8 +77,8 @@ function enter(resume=false){
  if(!resume)speak("Bem-vindo à Vila dos Exploradores! Toque no chão para andar. Visite os portais da floresta e do lago.")
 }
 function toMenu(showLevels=false){
- suspend();hubReturn=false;window.MathArenaDisplay.leave();el("menu").hidden=false;el("play").hidden=true;
- if(showLevels)showWorlds();else {el("worlds").hidden=true;window.scrollTo(0,0)}
+ suspend();hubReturn=false;window.MathArenaDisplay.menu();el("menu").hidden=false;el("play").hidden=true;
+ if(showLevels)showWorlds();else {showCharacters();window.scrollTo(0,0)}
 }
 function launchLevel(i){hubReturn=true;suspend();startLevel(i)}
 function openPortal(world){

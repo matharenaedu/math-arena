@@ -8,7 +8,7 @@ const display=(()=>{
  function fullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
  function request(){const node=root(),fn=node?.requestFullscreen||node?.webkitRequestFullscreen;if(fn){try{Promise.resolve(fn.call(node)).catch(()=>{})}catch{}}}
  function exit(){const fn=document.exitFullscreen||document.webkitExitFullscreen;if(fullscreen()&&fn){try{Promise.resolve(fn.call(document)).catch(()=>{})}catch{}}}
- function syncButtons(){for(const id of ["phaseFullscreen","hubFullscreen"]){const b=$(id);if(b){b.textContent=fullscreen()?"↙":"⛶";b.title=fullscreen()?"Sair da tela cheia":"Tela cheia";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(fullscreen()))}}}
+ function syncButtons(){for(const id of ["phaseFullscreen","hubFullscreen","launchFullscreen"]){const b=$(id);if(b){b.textContent=fullscreen()?"↙":"⛶";b.title=fullscreen()?"Sair da tela cheia":"Tela cheia";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(fullscreen()))}}}
  function toggle(){fullscreen()?exit():request()}
  function ensureButtons(){
   for(const [id,selector] of [["phaseFullscreen","#play .game-top"],["hubFullscreen","#hub .game-top"]]){
@@ -19,6 +19,7 @@ const display=(()=>{
  }
  function enter(){document.body?.classList.add("immersive");if(!entered){entered=true;request()}syncButtons()}
  function leave(){entered=false;document.body?.classList.remove("immersive");exit();syncButtons()}
+ function menu(){document.body?.classList.remove("immersive");syncButtons()}
  function fit(canvas,height=720){
   const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return canvas.width||1280;
   const width=Math.max(240,Math.round(height*rect.width/rect.height));
@@ -28,7 +29,7 @@ const display=(()=>{
  }
  function changes(){syncButtons();window.dispatchEvent?.(new Event("arenaresize"))}
  document.addEventListener?.("fullscreenchange",changes);document.addEventListener?.("webkitfullscreenchange",changes);
- return {ensureButtons,enter,leave,fit,toggle}
+ return {ensureButtons,enter,leave,menu,fit,toggle}
 })();
 window.MathArenaDisplay=display;
 display.ensureButtons();
@@ -97,7 +98,7 @@ $("soundToggle").onclick=()=>{save.sound=!save.sound;if(!save.sound&&window.spee
 const chars=$("characters");
 animals.forEach((a,i)=>{const b=document.createElement("button");b.className="character";b.style.backgroundPosition=`${(i%5)*25}% ${i<5?0:100}%`;b.type="button";b.innerHTML='<span class="character-fallback"><span class="fallback-animal">'+a.emoji+'</span><strong>'+a.name+'</strong></span>';b.setAttribute("aria-label",`${a.name}, ${a.species}`);b.title=`${a.name} — ${a.species}`;b.addEventListener("click",()=>{save.character=i;persist();updateCharacters();speak(a.name)});chars.append(b)});
 const rosterImage=new Image();rosterImage.onload=()=>chars.classList.add("roster-ready");rosterImage.onerror=()=>chars.classList.remove("roster-ready");rosterImage.src="./personagens.png";
-function updateCharacters(){[...chars.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===save.character)));$("selectionLabel").textContent="✓ "+animals[save.character].name}updateCharacters();
+function updateCharacters(){[...chars.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===save.character)));$("selectionLabel").textContent=animals[save.character].name;$("selectionSpecies").textContent=animals[save.character].species}updateCharacters();
 function renderLevels(){
  const box=$("levelCards");box.replaceChildren();
  $("worldProgress").textContent=save.completed.length+" de "+levels.length+" aventuras concluídas";
@@ -111,10 +112,16 @@ function renderLevels(){
   card.append(cover,list);box.append(card)
  })
 }
-function showWorlds(){renderLevels();$("worlds").hidden=false;$("worlds").scrollIntoView({behavior:"smooth",block:"start"});}
+function showLauncherScreen(screen){
+ $("menu").dataset.stage=screen;
+ $("launchTitle").hidden=screen!=="title";$("launchSelect").hidden=screen!=="select";$("worlds").hidden=screen!=="worlds";$("launchBack").hidden=screen==="title";
+}
+function showCharacters(){showLauncherScreen("select")}
+function showWorlds(){renderLevels();showLauncherScreen("worlds")}
+function beginAdventure(){hubReturn=false;const next=levels.findIndex((_,i)=>!save.completed.includes(i));startLevel(next<0?0:next)}
 let hubReturn=false;
-$("chooseLevel").onclick=()=>window.MathArenaHub?window.MathArenaHub.open():showWorlds();$("quickLevels").onclick=()=>{hubReturn=false;showWorlds();speak("Escolha sua aventura")};$("backCharacters").onclick=()=>{ $("worlds").hidden=true;window.scrollTo({top:0,behavior:"smooth"});};
-function back(){active=false;closePuzzle();keys.left=keys.right=false;autotarget=null;if(window.speechSynthesis)speechSynthesis.cancel();$("finish").hidden=true;$("play").hidden=true;if(hubReturn&&window.MathArenaHub){window.MathArenaHub.resume();return}$("menu").hidden=false;display.leave();showWorlds()}
+$("chooseLevel").onclick=()=>window.MathArenaHub?window.MathArenaHub.open():showWorlds();$("quickLevels").onclick=()=>{hubReturn=false;showWorlds();speak("Escolha sua aventura")};$("backCharacters").onclick=showCharacters;$("startAdventure").onclick=beginAdventure;
+function back(){active=false;closePuzzle();keys.left=keys.right=false;autotarget=null;if(window.speechSynthesis)speechSynthesis.cancel();$("finish").hidden=true;$("play").hidden=true;if(hubReturn&&window.MathArenaHub){window.MathArenaHub.resume();return}$("menu").hidden=false;display.menu();showWorlds()}
 $("exitGame").onclick=back;$("finishExit").onclick=back;
 $("repeat").onclick=()=>{if(!save.sound){save.sound=true;persist();updateSound()}speak(puzzleOpen&&levels[level].rounds?levels[level].rounds[found]?.prompt||levels[level].voice:levels[level].type==="count"?$("missionText").textContent:levels[level].voice)};
 $("replay").onclick=()=>startLevel(level);$("nextLevel").onclick=()=>level<levels.length-1?startLevel(level+1):back();

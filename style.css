@@ -152,3 +152,100 @@ body.immersive .puzzle-panel{max-height:80%;overflow:auto}
  body.immersive .hub-near{bottom:max(68px,calc(env(safe-area-inset-bottom) + 56px));font-size:13px}
  body.immersive .game-message{top:53px;font-size:12px}
 }
+
+/* Original console-style launcher, with the explorer cast standing in the game world. */
+.console-launcher.menu{position:fixed;inset:0;margin:0;padding:0;max-width:none;width:100%;height:100dvh;overflow:hidden;isolation:isolate;background:#1b522c;color:#fff9db;overscroll-behavior:none}
+.launch-landscape,.launch-vignette,.launcher-canvas{position:absolute;inset:0;width:100%;height:100%}
+.launch-landscape{z-index:-3;background: url('floresta.png') center 58%/cover no-repeat;transform:scale(1.025)}
+.launcher-canvas{z-index:-1;touch-action:manipulation;cursor:default;object-fit:fill}
+.launch-vignette{z-index:-2;pointer-events:none;background:linear-gradient(0deg,#14321c70 0%,transparent 42%,#0e2c2245 100%)}
+.console-launcher[data-stage=title] .launch-vignette{background:linear-gradient(90deg,#102f26b5 0%,#123b2790 24%,#133d2926 56%,transparent 80%),linear-gradient(0deg,#15351e72,transparent 35%)}
+.console-launcher[data-stage=select] .launch-vignette{background:linear-gradient(0deg,#142e20ed, #14352280 24%, transparent 49%, #1234224d 100%)}
+.console-launcher[data-stage=worlds] .launch-vignette{background:#183824a0}
+.launch-tools{position:absolute;top:max(20px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(22px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;z-index:10;pointer-events:none}
+.launch-tools-right{margin-left:auto;display:flex;gap:10px;pointer-events:auto}
+.launcher-icon{height:47px;width:47px;display:grid;place-items:center;border-radius:14px;color:#fff8dd;background:#1c492ec2;border:2px solid #b5dcab80;box-shadow:0 3px 0 #10281790;font-size:23px;font-weight:950;pointer-events:auto;backdrop-filter:blur(6px)}
+.launcher-icon:hover,.launcher-icon:focus-visible{background:#367344}
+.launch-title,.launch-select{position:absolute;inset:0;pointer-events:none}
+.title-content{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:40%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.game-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:-.035em;transform:rotate(-2deg);font-family:"Arial Rounded MT Bold","Arial Black",system-ui,sans-serif;font-weight:1000;line-height:.83;filter:drop-shadow(0 7px 4px #152d1bb0);user-select:none}
+.game-logo span{display:block;paint-order:stroke fill;white-space:nowrap;-webkit-text-stroke:clamp(2px,.4vw,6px) #1c4928;text-shadow:0 .045em #db9b27,0 .075em #14391c;letter-spacing:-.06em}
+.logo-math{font-size:clamp(55px,8.6vw,146px);color:#fff3b1}
+.logo-arena{font-size:clamp(61px,9vw,155px);color:#ffdb55}
+.game-logo .logo-kids{font-size:clamp(58px,7.5vw,125px);color:#ecffdc;letter-spacing:.035em;transform:rotate(5deg);-webkit-text-stroke-color:#195436;text-shadow:0 .05em #54b763,0 .095em #153e2b;margin-top:.05em}
+.title-caption{font-weight:850;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(10px,1.3vw,18px);color:#fff6d2;margin:clamp(16px,3vh,29px) 0 22px;text-shadow:0 2px 6px #143521}
+.console-start{pointer-events:auto;cursor:pointer;font-family:inherit;font-weight:1000;color:#4b360d;background:linear-gradient(180deg,#fff6ae,#ffdf59 57%,#eabb43);border:3px solid #fff7b6;box-shadow:0 6px 0 #a8702c,0 0 0 3px #74491b50,0 9px 24px #142d1b80;border-radius:18px;padding:14px 32px;min-width:188px;display:inline-flex;gap:13px;align-items:center;justify-content:center;font-size:clamp(20px,2.3vw,34px);letter-spacing:.045em;line-height:1}
+.console-start:hover,.console-start:focus-visible{filter:brightness(1.12);transform:translateY(-2px)}
+.console-start:active{transform:translateY(4px);box-shadow:0 2px 0 #a8702c}
+.title-content .console-start{min-width:clamp(180px,23vw,330px);padding:18px 28px}
+.title-hint{font-size:12px;color:#fff8d9;letter-spacing:.035em;margin-top:23px;text-shadow:0 2px 5px #112b1b}
+.select-heading{position:absolute;top:max(24px,env(safe-area-inset-top));left:75px;right:170px;text-align:center;pointer-events:none}
+.select-heading h1{font-size:clamp(21px,3vw,44px);color:#fff7d5;text-shadow:0 3px 0 #26482a,0 4px 9px #102f22;line-height:1.06;letter-spacing:.015em;margin:0;font-weight:1000}
+.select-heading>span{font-size:clamp(10px,1.3vw,16px);color:#f9eaa6;display:block;margin-top:6px;letter-spacing:.1em;font-weight:900;text-shadow:0 2px 5px #123420}
+.select-navigation{position:absolute;left:4%;right:4%;top:40%;display:flex;justify-content:space-between;pointer-events:none}
+.carousel-arrow{pointer-events:auto;width:clamp(40px,5vw,68px);height:clamp(49px,7vw,80px);font-size:clamp(23px,4vw,40px);color:#fff4c0;border-radius:17px;border:2px solid #eddf9f91;background:#173e2bc2;box-shadow:0 3px 0 #122a1ba6;backdrop-filter:blur(5px)}
+.carousel-arrow:hover,.carousel-arrow:focus-visible{background:#3e7540}
+.select-footer{position:absolute;left:3%;right:3%;bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none}
+.chosen-character{display:flex;flex-direction:column;align-items:center;line-height:1;min-height:0;text-shadow:0 3px 0 #293716,0 4px 9px #152c1c;}
+#selectionLabel{font-size:clamp(25px,3.9vw,53px);font-weight:1000;letter-spacing:.075em;color:#ffed9d;text-transform:uppercase}
+#selectionSpecies{font-size:clamp(11px,1.6vw,19px);color:#fff7de;font-weight:800;margin-top:4px}
+.console-roster.characters{display:flex;justify-content:center;align-items:center;gap:clamp(4px,.8vw,12px);width:min(100%,760px);pointer-events:auto}
+.console-roster .character{box-shadow:0 3px 0 #152c1cbb;width:calc((100% - 9*8px)/10);max-width:68px;aspect-ratio:1;border-radius:12px;flex:1;min-width:0;max-height:68px;background-size:500% auto;border:2px solid #f4f6d971}
+.console-roster .character:nth-child(n+6){background-position-y:77.6%!important}
+.console-roster .character[aria-pressed=true]{outline:2px solid #ffe960;border-color:#ffd757;box-shadow:0 0 14px #ffcd5270;transform:translateY(-5px)}
+.console-roster .character[aria-pressed=true]:after{top:auto;bottom:0;right:0;width:17px;height:17px;font-size:12px;border-radius:6px 0 8px 0}
+.console-roster .character:hover{filter:brightness(1.12)}
+.console-roster .character-fallback{gap:0;font-size:8px}
+.console-roster .fallback-animal{font-size:clamp(17px,3vw,28px)}
+.launch-actions{display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:auto}
+.launch-actions .console-start{font-size:clamp(16px,2vw,24px);min-width:150px;padding:12px 20px}
+.console-secondary{display:inline-flex;gap:8px;align-items:center;justify-content:center;pointer-events:auto;background:#1c492fda;color:#fff4cf;border:2px solid #c1d5aa92;font-size:clamp(13px,1.4vw,18px);font-weight:900;border-radius:14px;box-shadow:0 4px 0 #102a1bba;padding:11px 18px;line-height:1.1;backdrop-filter:blur(4px);white-space:nowrap}
+.console-secondary:hover,.console-secondary:focus-visible{background:#397046}
+.console-worlds.worlds{position:absolute;inset:0;margin:0;max-width:none;width:100%;height:100%;overflow:auto;border:none;border-radius:0;color:#fff5d1;background:none;padding:75px max(28px,7vw) 30px}
+.console-worlds .section-head h2{color:#fff5cc;font-weight:1000;font-size:clamp(21px,3vw,37px);text-shadow:0 3px 3px #102c1d}
+.console-worlds .world-progress{color:#f4f4d0}
+.console-worlds .world-list{gap:clamp(12px,2vw,25px);max-width:1100px;margin:auto}
+.console-worlds .world-card{background:#204a32e6;border:2px solid #b6d0a577;box-shadow:0 5px 0 #0f2d1b9c;border-radius:18px}
+.console-worlds .world-cover{min-height:clamp(94px,17vh,155px)}
+.console-worlds .world-levels{gap:7px;padding:12px}
+.console-worlds .phase-button{min-height:43px;box-shadow:0 2px 0 #142f2555;padding:6px 10px}
+@media (max-width:700px),(max-aspect-ratio:6/7){
+ .launch-tools{top:max(10px,env(safe-area-inset-top));left:10px;right:10px}
+ .launch-tools-right{gap:6px}.launcher-icon{width:38px;height:38px;border-radius:11px;font-size:19px}
+ .title-content{left:4%;width:92%;top:8%;transform:none}
+ .console-launcher[data-stage=title] .launch-vignette{background:linear-gradient(0deg,#17381e98,transparent 44%,#12301e82)}
+ .game-logo{line-height:.83}
+ .logo-math{font-size:clamp(50px,12vw,80px)}.logo-arena{font-size:clamp(58px,13.7vw,90px)}.game-logo .logo-kids{font-size:clamp(49px,11vw,75px)}
+ .title-caption{margin:12px 0 0;font-size:10px}
+ .title-content{position:absolute;inset:9% 4% 7%;width:auto;justify-content:flex-start}
+ .title-content .console-start{margin-top:auto;padding:15px 26px;min-width:min(80%,270px);font-size:24px}
+ .title-hint{margin-top:13px;font-size:10px}
+ .select-heading{top:62px;left:5%;right:5%}
+ .select-heading h1{font-size:clamp(18px,5.1vw,32px)}.select-heading>span{margin-top:5px}
+ .select-navigation{top:36%;left:2%;right:2%}
+ .select-footer{left:5%;right:5%;bottom:max(18px,env(safe-area-inset-bottom));gap:10px}
+ .console-roster.characters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(90%,320px);gap:6px}
+ .console-roster .character{width:100%;max-width:none;max-height:56px;aspect-ratio:1}
+ .launch-actions{gap:7px;width:100%}
+ .launch-actions .console-start{min-width:0;padding:12px 14px;font-size:17px}
+ .launch-actions .console-secondary{padding:10px 11px;font-size:12px}
+ .console-worlds.worlds{padding:62px 12px 20px}.console-worlds .section-head{justify-content:center;text-align:center}.console-worlds .world-list{grid-template-columns:1fr}
+}
+@media (orientation:landscape) and (max-height:540px){
+ .launch-tools{top:7px;left:9px;right:9px}.launcher-icon{width:34px;height:34px;font-size:17px;border-radius:9px}
+ .title-content{inset:auto;left:4%;width:42%;top:50%;transform:translateY(-50%)}
+ .logo-math{font-size:clamp(35px,14vh,77px)}.logo-arena{font-size:clamp(40px,16vh,89px)}.game-logo .logo-kids{font-size:clamp(32px,13vh,72px)}
+ .title-caption{margin:12px 0 10px;font-size:11px}.title-content .console-start{margin:0;min-width:140px;padding:10px 18px;font-size:18px}.title-hint{margin-top:10px;font-size:9px}
+ .select-heading{top:8px;left:54px;right:128px}.select-heading h1{font-size:clamp(16px,4.9vh,23px)}.select-heading>span{font-size:10px;margin-top:3px}
+ .select-footer{bottom:8px;gap:6px;left:2%;right:2%}
+ #selectionLabel{font-size:clamp(21px,6vh,32px)}#selectionSpecies{font-size:11px;margin-top:2px}
+ .console-roster.characters{display:flex;width:min(75%,520px);gap:5px}.console-roster .character{width:auto;max-height:34px;max-width:34px;flex:1;border-radius:7px}
+ .console-roster .character[aria-pressed=true]{transform:translateY(-2px)}.console-roster .character[aria-pressed=true]:after{width:12px;height:12px;font-size:8px}
+ .launch-actions .console-start{font-size:15px;padding:7px 16px;min-width:100px;border-width:2px;border-radius:10px;box-shadow:0 3px 0 #a8702c}
+ .launch-actions .console-secondary{font-size:11px;padding:6px 10px;box-shadow:0 2px 0 #102a1bba;border-radius:9px}
+ .carousel-arrow{width:37px;height:45px;font-size:25px}.select-navigation{top:37%;left:3%;right:3%}
+ .console-worlds.worlds{padding:48px 18px 14px}.console-worlds .world-list{grid-template-columns:1fr 1fr}.console-worlds .world-cover{min-height:68px;padding:9px}.console-worlds .world-cover h3{font-size:16px}.console-worlds .world-cover small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.console-launcher *{transition:none!important}}
+/* Zoom into the clearing in character selection so every explorer stands on grass. */
+.console-launcher[data-stage=select] .launch-landscape{transform:scale(1.62);transform-origin:50% 100%}
