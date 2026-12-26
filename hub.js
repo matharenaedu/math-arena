@@ -43,8 +43,8 @@ sceneAtlas.onload=()=>{
   return {image:c,left:l,top:t,w:r-l+1,h:b-t+1}
  })
 };
-sceneAtlas.src="assets/vila.png";
-const scenery=new Image();scenery.src="assets/floresta.png";
+sceneAtlas.src="vila.png";
+const scenery=new Image();scenery.src="floresta.png";
 let playing=false,initialized=false,popup=null,near=null,route=[],routeAction=null,noticeTime=0,time=0,particles=[],padWasJump=false,padWasInteract=false;
 const player={x:0,z:3.0,y:0,vy:0,face:1,walk:0,moving:false};
 const camera={x:0,z:-9.2,y:7.0};

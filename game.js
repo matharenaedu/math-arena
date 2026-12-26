@@ -64,7 +64,8 @@ function sound(good){if(!save.sound)return;try{audioCtx??=new(window.AudioContex
 function updateSound(){ $("soundToggle").textContent=save.sound?"🔊":"🔇";$("soundToggle").setAttribute("aria-label",save.sound?"Desativar voz e efeitos":"Ativar voz e efeitos");$("soundToggle").setAttribute("aria-pressed",String(!save.sound)); }
 $("soundToggle").onclick=()=>{save.sound=!save.sound;if(!save.sound&&window.speechSynthesis)speechSynthesis.cancel();updateSound();persist();if(save.sound)speak("Som ativado!")};updateSound();
 const chars=$("characters");
-animals.forEach((a,i)=>{const b=document.createElement("button");b.className="character";b.style.backgroundPosition=`${(i%5)*25}% ${i<5?0:100}%`;b.type="button";b.setAttribute("aria-label",`${a.name}, ${a.species}`);b.title=`${a.name} — ${a.species}`;b.addEventListener("click",()=>{save.character=i;persist();updateCharacters();speak(a.name)});chars.append(b)});
+animals.forEach((a,i)=>{const b=document.createElement("button");b.className="character";b.style.backgroundPosition=`${(i%5)*25}% ${i<5?0:100}%`;b.type="button";b.innerHTML='<span class="character-fallback"><span class="fallback-animal">'+a.emoji+'</span><strong>'+a.name+'</strong></span>';b.setAttribute("aria-label",`${a.name}, ${a.species}`);b.title=`${a.name} — ${a.species}`;b.addEventListener("click",()=>{save.character=i;persist();updateCharacters();speak(a.name)});chars.append(b)});
+const rosterImage=new Image();rosterImage.onload=()=>chars.classList.add("roster-ready");rosterImage.onerror=()=>chars.classList.remove("roster-ready");rosterImage.src="./personagens.png";
 function updateCharacters(){[...chars.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===save.character)));$("selectionLabel").textContent="✓ "+animals[save.character].name}updateCharacters();
 function renderLevels(){
  const box=$("levelCards");box.replaceChildren();
@@ -87,9 +88,9 @@ $("exitGame").onclick=back;$("finishExit").onclick=back;
 $("repeat").onclick=()=>{if(!save.sound){save.sound=true;persist();updateSound()}speak(puzzleOpen&&levels[level].rounds?levels[level].rounds[found]?.prompt||levels[level].voice:levels[level].type==="count"?$("missionText").textContent:levels[level].voice)};
 $("replay").onclick=()=>startLevel(level);$("nextLevel").onclick=()=>level<levels.length-1?startLevel(level+1):back();
 const canvas=$("canvas"),ctx=canvas.getContext("2d",{alpha:false});
-const bg=new Image();bg.src="assets/floresta.png";
-const lake=new Image();lake.src="assets/lago.png";
-const atlas=new Image();atlas.src="assets/sprites.png";
+const bg=new Image();bg.src="floresta.png";
+const lake=new Image();lake.src="lago.png";
+const atlas=new Image();atlas.src="sprites.png";
 let sprites=[];
 atlas.onload=()=>{
  const cells=[

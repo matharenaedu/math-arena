@@ -1,4 +1,4 @@
-# Math Arena Kids — versão 3.0: Vila dos Exploradores
+# Math Arena Kids — versão 3.1: Vila dos Exploradores
 
 Jogo educativo de plataforma 2D com arte em estilo 3D (2.5D), em português.
 
@@ -61,7 +61,7 @@ A distribuição dos conteúdos deve ser adaptada à faixa etária adotada pela 
 
 ## Testar em computador
 
-Extraia o ZIP inteiro e mantenha as pastas. No terminal, na pasta extraída:
+Extraia o ZIP inteiro; todos os arquivos ficam na mesma pasta. No terminal, na pasta extraída:
 
 ```bash
 python -m http.server 8000
@@ -72,8 +72,8 @@ Abra http://localhost:8000/. Se abrir o HTML diretamente, os recursos PWA e o mo
 ## Publicar no GitHub Pages
 
 1. Faça backup da versão anterior antes de publicar.
-2. Extraia o ZIP.
-3. Envie todo o conteúdo da raiz extraída (inclusive a pasta assets/) para a raiz da branch que publica o site.
+2. Extraia o ZIP. Todos os arquivos devem ficar juntos, na raiz, sem criar pasta assets/.
+3. Envie todo o conteúdo da raiz extraída (inclusive as imagens PNG) para a raiz da branch que publica o site.
 4. Confirme a atualização e teste o endereço do GitHub Pages.
 5. Se a interface anterior continuar aparecendo, recarregue a página. O service worker utiliza uma nova versão de cache.
 
