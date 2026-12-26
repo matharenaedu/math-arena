@@ -1,25 +1,11 @@
 {
-  "name": "Math Arena — Pixel Adventure",
-  "short_name": "Math Arena",
-  "description": "Jogo educativo de plataforma com 150 fases de matemática",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "landscape",
-  "background_color": "#071a30",
-  "theme_color": "#102a4b",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "name": "Math Arena Kids",
+  "short_name": "Math Arena Kids",
+  "description":"Explore a vila e jogue aventuras matemáticas.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#eaf5e7",
+  "theme_color":"#174c43",
+  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]
 }
