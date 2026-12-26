@@ -4,7 +4,20 @@
 "use strict";
 const el=id=>document.getElementById(id);
 const canvas=el("hubCanvas"),g=canvas.getContext("2d",{alpha:false});
-const W=1280,H=720,CY=418,F=780,angle=28*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle);
+// Make the contextual action a real button, including on older installations
+// whose hubNear element was originally a non-interactive visual notice.
+let nearButton=el("hubNear");
+if(nearButton.tagName!=="BUTTON"){
+ const replacement=document.createElement("button");
+ replacement.id="hubNear";replacement.className="hub-near";replacement.hidden=true;
+ nearButton.replaceWith(replacement);nearButton=replacement;
+}
+nearButton.type="button";
+Object.assign(nearButton.style,{pointerEvents:"auto",cursor:"pointer",zIndex:"3",minHeight:"44px",transform:"translateX(-50%)"});
+
+let W=1280,F=780;const H=720,CY=418,angle=28*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle);
+function resizeHub(){if(el("hub").hidden)return;W=window.MathArenaDisplay.fit(canvas,H);F=Math.min(780,Math.max(390,W*.68))}
+window.addEventListener("resize",resizeHub);window.addEventListener("arenaresize",resizeHub);window.visualViewport?.addEventListener("resize",resizeHub);
 const bounds={minX:-12,maxX:12,minZ:1.1,maxZ:22};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const portal=[
@@ -59,17 +72,17 @@ function suspend(){playing=false;clearRoute();closeOverlay();el("hub").hidden=tr
 function enter(resume=false){
  active=false;playing=true;closeOverlay();clearRoute();hubReturn=true;
  if(!initialized){initialized=true;Object.assign(player,{x:0,z:3,y:0,vy:0,face:1,walk:0,moving:false});Object.assign(camera,{x:0,z:-9.2,y:7.0})}
- el("menu").hidden=true;el("play").hidden=true;el("hub").hidden=false;el("hubInteract").disabled=true;updateScore();window.scrollTo(0,0);
+ el("menu").hidden=true;el("play").hidden=true;el("hub").hidden=false;window.MathArenaDisplay.enter();resizeHub();el("hubInteract").disabled=true;updateScore();window.scrollTo(0,0);
  notify(resume?"Bem-vindo de volta à vila!":"Explore a vila! Toque nos portais ou siga as estrelas.",3.8);
  if(!resume)speak("Bem-vindo à Vila dos Exploradores! Toque no chão para andar. Visite os portais da floresta e do lago.")
 }
 function toMenu(showLevels=false){
- suspend();hubReturn=false;el("menu").hidden=false;el("play").hidden=true;
+ suspend();hubReturn=false;window.MathArenaDisplay.leave();el("menu").hidden=false;el("play").hidden=true;
  if(showLevels)showWorlds();else {el("worlds").hidden=true;window.scrollTo(0,0)}
 }
 function launchLevel(i){hubReturn=true;suspend();startLevel(i)}
 function openPortal(world){
- clearRoute();stopInput();popup="portal";
+ clearRoute();stopInput();popup="portal";el("hubNear").hidden=true;
  const list=el("hubPortalLevels");list.replaceChildren();
  const complete=levels.filter((l,i)=>l.world===world&&save.completed.includes(i)).length;
  el("hubPortalTitle").textContent=worldInfo[world].name;el("hubPortalProgress").textContent=complete+" de 5 fases concluídas";
@@ -80,7 +93,7 @@ function openPortal(world){
  el("hubPortal").hidden=false;speak("Você chegou ao mundo "+worldInfo[world].name+". Escolha uma aventura!")
 }
 function openGuide(){
- clearRoute();stopInput();popup="guide";const a=guideIndex();
+ clearRoute();stopInput();popup="guide";el("hubNear").hidden=true;const a=guideIndex();
  el("hubGuideAvatar").style.backgroundPosition=(a%5*25)+"% "+(a<5?0:100)+"%";el("hubGuideTitle").textContent="Olá! Sou "+animals[a].name+"!";
  el("hubGuideText").textContent="Encontre as estrelas da vila e escolha um mundo para explorar.";el("hubGuide").hidden=false;speak("Olá! Sou "+animals[a].name+". Vamos explorar! Encontre as estrelas da vila e visite os portais.")
 }
@@ -91,7 +104,7 @@ function jump(){if(!playing||popup||player.y>.03)return;player.vy=6.4}
 el("hubExit").onclick=()=>toMenu(false);el("hubMap").onclick=()=>toMenu(true);el("hubPortalClose").onclick=closeOverlay;el("hubGuideClose").onclick=closeOverlay;
 el("guideForest").onclick=()=>{closeOverlay();goTo(portal[0].entry,portal[0])};
 el("guideLake").onclick=()=>{closeOverlay();goTo(portal[1].entry,portal[1])};
-el("hubJump").onclick=jump;el("hubInteract").onclick=interact;
+el("hubJump").onclick=jump;el("hubInteract").onclick=interact;nearButton.onclick=interact;
 
 // World-space walkability and a small 2-D A* grid for assisted taps.
 function walkable(p){return p.x>=bounds.minX&&p.x<=bounds.maxX&&p.z>=bounds.minZ&&p.z<=bounds.maxZ&&!solids.some(o=>dist(p,o)<o.r+.25)}
@@ -190,7 +203,8 @@ function update(dt){
  move(dx*4.3,dz*4.3,dt);
  player.vy-=15*dt;player.y=Math.max(0,player.y+player.vy*dt);if(player.y===0)player.vy=0;
  for(let s of stars){if(!save.hubStars.includes(s.id)&&dist(player,s)<.8){save.hubStars.push(s.id);persist();updateScore();sound(true);for(let i=0;i<12;i++)particles.push({x:s.x,z:s.z,y:.9,vx:Math.cos(i*2.4)*1.9,vz:Math.sin(i*2.4)*1.9,vy:2+i%3*.3,age:0});if(save.hubStars.length===stars.length){notify("Parabéns! Você encontrou todas as estrelas da vila!",3.5);speak("Parabéns! Você encontrou todas as estrelas!") }else{notify("Mais uma estrela! ★",1.7);speak("Muito bem!")}}}
- near=nearest();el("hubInteract").disabled=!near;el("hubNear").hidden=!near;if(near)el("hubNear").textContent=near.kind==="portal"?"✦ Entrar: "+near.label:"✦ Conversar com "+animals[guideIndex()].name;
+ near=nearest();el("hubInteract").disabled=!near;nearButton.hidden=!near;
+ if(near){const label=near.kind==="portal"?"✦ Entrar: "+near.label:"✦ Conversar com "+animals[guideIndex()].name;if(nearButton.textContent!==label)nearButton.textContent=label}
  const k=1-Math.exp(-dt*5);camera.x+=(player.x-camera.x)*k;camera.z+=(player.z-12.2-camera.z)*k;
  for(let p of particles){p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;p.vy-=4*dt;p.age+=dt}particles=particles.filter(p=>p.age<.85)
 }
@@ -224,7 +238,7 @@ function seeded(i){let x=Math.sin(i*187.73+3.52)*43758.5453;return x-Math.floor(
 const texture=Array.from({length:1050},(_,i)=>({x:seeded(i*3)*44-22,z:seeded(i*3+1)*38-1,kind:seeded(i*3+2)}));
 const cobbles=Array.from({length:210},(_,i)=>({x:(seeded(i*2+4001)-.5)*2.1,z:2+seeded(i*2+4002)*17,r:.07+seeded(i+5000)*.09}));
 function terrain(){
- if(scenery.complete&&scenery.naturalWidth)g.drawImage(scenery,0,0,W,H);else{let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#94dcf2");sky.addColorStop(1,"#d5f4a5");g.fillStyle=sky;g.fillRect(0,0,W,H)}
+ if(scenery.complete&&scenery.naturalWidth){let ih=scenery.naturalHeight||scenery.height||941,scale=Math.max(W/scenery.naturalWidth,H/ih),dw=scenery.naturalWidth*scale,dh=ih*scale;g.drawImage(scenery,(W-dw)/2,H-dh,dw,dh)}else{let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#94dcf2");sky.addColorStop(1,"#d5f4a5");g.fillStyle=sky;g.fillRect(0,0,W,H)}
  const grass=g.createLinearGradient(0,100,0,H);grass.addColorStop(0,"#8ec865");grass.addColorStop(.58,"#84ba4d");grass.addColorStop(1,"#a9d265");
  quad(-48,-16,48,42,grass);
  // Rounded landscape patches and border tree belt give the village its own spatial identity.
@@ -267,7 +281,7 @@ function drawStar(s){
  const r=clamp(p.scale*.33,7,30);shadow(s,.35);ellipse(p.x,p.y,r*1.5,r*1.5,"#fff4a72f");starPath(p.x,p.y,r,"#ffd34e","#d99b25");starPath(p.x,p.y,r*.52,"#fff0a4")
 }
 function drawMiniMap(){
- let x=W-168,y=18,w=148,h=120;round(x,y,w,h,13,"#153f36bd");
+ let w=Math.min(138,W*.24),h=w*.79,x=W-w-14,y=W<600?117:88;round(x,y,w,h,13,"#153f36bd");
  const map=p=>({x:x+10+(p.x-bounds.minX)/(bounds.maxX-bounds.minX)*(w-20),y:y+h-8-(p.z-bounds.minZ)/(bounds.maxZ-bounds.minZ)*(h-20)});
  let a=map({x:0,z:2}),b=map({x:0,z:13}),l=map(portal[0]),r=map(portal[1]);
  g.strokeStyle="#a7d0a1";g.lineWidth=5;g.lineCap="round";g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(l.x,l.y);g.moveTo(b.x,b.y);g.lineTo(r.x,r.y);g.stroke();

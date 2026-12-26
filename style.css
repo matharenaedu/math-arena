@@ -48,7 +48,7 @@
 .hub-score{background:#fff8df;border:1px solid #e6d7a0;border-radius:14px;padding:10px 13px;white-space:nowrap;color:#326247;display:flex;align-items:center;gap:6px}
 .hub-score span{color:#d79a24;font-size:23px;line-height:1;text-shadow:0 1px #fdeb9b}
 .hub-window{max-height:calc(100dvh - 252px);width:calc((100dvh - 252px)*16/9)}
-.hub-near{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);pointer-events:none;background:#fff8e0f6;border:2px solid #ffcf58;border-radius:14px;padding:7px 15px;box-shadow:0 4px 0 #417a4b66;color:#164d40;font-size:clamp(12px,1.7vw,19px);font-weight:900;max-width:90%;text-align:center}
+.hub-near{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);pointer-events:auto;background:#fff8e0f6;border:2px solid #ffcf58;border-radius:14px;padding:7px 15px;box-shadow:0 4px 0 #417a4b66;color:#164d40;font-size:clamp(12px,1.7vw,19px);font-weight:900;max-width:90%;text-align:center}
 .hub-controls{max-width:1100px;margin:11px auto 0;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .joystick{width:100px;height:100px;flex:0 0 100px;border-radius:50%;background:radial-gradient(circle,#eef6df 0 45%,#d0e6c6 46% 100%);border:2px solid white;box-shadow:0 4px 0 #a0c296;position:relative;touch-action:none;user-select:none;cursor:grab}
 .joystick:active{cursor:grabbing}.joystick>span:not(.joy-knob){position:absolute;color:#438260;font-weight:1000;font-size:14px;pointer-events:none}.joy-top{top:4px;left:42px}.joy-bottom{bottom:3px;left:42px}.joy-left{left:5px;top:41px}.joy-right{right:4px;top:41px}
@@ -68,3 +68,87 @@
 .character-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;height:100%;color:#164d40;background:linear-gradient(140deg,#e8f6d5,#c8e7be);font-size:14px;font-weight:950}
 .character-fallback .fallback-animal{font-size:clamp(26px,6vw,58px);line-height:1}
 .roster-ready .character-fallback{display:none}
+
+/* Immersive full-viewport adventure — no page margins or letterboxed canvas. */
+html:has(body.immersive),body.immersive{height:100%;overflow:hidden;background:#153e2c;overscroll-behavior:none}
+body.immersive .topbar{display:none}
+body.immersive .play:not([hidden]){position:fixed;inset:0;width:100%;height:100dvh;max-width:none;padding:0;margin:0;overflow:hidden;background:#9dc768;isolation:isolate}
+body.immersive .play .game-window{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;margin:0;border:none;border-radius:0;box-shadow:none;background:#92bf66}
+body.immersive .play canvas{display:block;width:100%;height:100%;object-fit:fill;touch-action:none}
+body.immersive .game-top{position:absolute;z-index:9;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));margin:0;gap:10px;pointer-events:none}
+body.immersive .game-top>*{pointer-events:auto}
+body.immersive .game-top .mission{flex:0 1 auto;margin-right:auto;min-width:0;gap:8px;background:#fffbe8eb;border:1px solid #e3d7a4;border-radius:13px;padding:7px 13px 7px 7px;box-shadow:0 3px 8px #153e2c42;backdrop-filter:blur(5px)}
+body.immersive .game-top .mission strong{font-size:clamp(15px,2vw,24px);display:block;overflow-wrap:anywhere}
+body.immersive .game-top .mission small{font-size:11px;color:#4c7157;max-width:65ch}
+body.immersive .game-top .target-icon{width:38px;height:38px;border-radius:11px;font-size:24px}
+body.immersive .game-top .ghost,body.immersive .game-top .round,body.immersive .hub-score,body.immersive .progress{background:#fffbe7eb;box-shadow:0 3px 0 #3b694e80;border:1px solid #f0e3b2;backdrop-filter:blur(5px)}
+body.immersive .game-top .ghost{padding:10px 13px}
+body.immersive .game-top .round{width:43px;height:43px}
+body.immersive .screen-toggle{font-size:29px;font-weight:900;line-height:1}
+body.immersive .controlbar,body.immersive .hub-controls{position:absolute;z-index:2;bottom:max(12px,env(safe-area-inset-bottom));left:max(15px,env(safe-area-inset-left));right:max(15px,env(safe-area-inset-right));width:auto;max-width:none;margin:0;pointer-events:none;gap:10px}
+body.immersive .move-buttons,body.immersive .hub-buttons,body.immersive .joystick,body.immersive .jump{pointer-events:auto}
+body.immersive .control{background:#e9f5d9db;border:2px solid #fff9dc;color:#184d3d;box-shadow:0 4px 0 #35684691;backdrop-filter:blur(4px);height:64px;min-width:76px}
+body.immersive .jump{background:#ffcf58e8;color:#354019;box-shadow:0 5px 0 #a46a2b96}
+body.immersive .hub-interact{background:#ccedbfdb;min-width:106px}
+body.immersive .joystick{background:radial-gradient(circle,#eef6dfa9 0 44%,#c8e5bbbd 45%);border-color:#fff9df;box-shadow:0 4px 0 #376b4990;backdrop-filter:blur(3px)}
+body.immersive .control-caption,body.immersive .hub-hint{background:#174e3ca8;color:#fffbe8;padding:7px 14px;border-radius:30px;max-width:45%;pointer-events:none}
+body.immersive .control-caption .touch-instruction,body.immersive .hub-hint strong,body.immersive .hub-hint span{color:#fffbe8}
+body.immersive .game-message{top:max(86px,calc(env(safe-area-inset-top) + 76px));max-width:90%;white-space:normal;z-index:1}
+body.immersive .hub-near{z-index:3!important;bottom:max(102px,calc(env(safe-area-inset-bottom) + 94px));max-width:90%;font-size:clamp(14px,1.8vw,20px);box-shadow:0 4px 0 #365f4690;white-space:nowrap}
+body.immersive .puzzle,body.immersive .finish,body.immersive .hub-overlay{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));z-index:5}
+body.immersive .puzzle-panel{max-height:80%;overflow:auto}
+@media(max-width:700px){
+ body.immersive .game-top{gap:6px;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top))}
+ body.immersive .game-top .round{width:36px;height:36px;flex-shrink:0;font-size:20px}
+ body.immersive .game-top .ghost{padding:8px 9px;font-size:12px}
+ body.immersive .game-top .mission{flex-basis:100%;order:5;margin:0;padding:5px 8px;border-radius:10px}
+ body.immersive .game-top .mission strong{font-size:17px}
+ body.immersive .game-top .mission small{font-size:10px}
+ body.immersive .game-top .target-icon{width:32px;height:32px;font-size:22px}
+ body.immersive .game-message{top:max(108px,calc(env(safe-area-inset-top) + 100px));font-size:13px}
+ body.immersive .control-caption,body.immersive .hub-hint{display:none}
+ body.immersive .controlbar,body.immersive .hub-controls{bottom:max(16px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+ body.immersive .control{height:57px;min-width:57px}
+ body.immersive .hub-interact{min-width:56px}
+ body.immersive .hub-near{bottom:max(115px,calc(env(safe-area-inset-bottom) + 100px));font-size:15px}
+}
+@media (max-width:600px) and (orientation:portrait){
+ body.immersive .puzzle-panel{padding:18px 13px;border-radius:19px}
+ body.immersive .puzzle-panel h2{font-size:23px;margin-bottom:10px}
+ body.immersive .puzzle-choices{gap:7px}
+ body.immersive .puzzle-choice{min-height:88px}
+ body.immersive .token{width:41px;height:41px;font-size:35px}
+ body.immersive .token.tiny{width:23px;height:23px;font-size:22px}
+ body.immersive .token.big-token{width:49px;height:49px;font-size:44px}
+ body.immersive .puzzle-feedback{min-height:20px;font-size:14px;margin-top:10px}
+ body.immersive .hub-panel{width:min(440px,94%);padding:15px;max-height:82%}
+ body.immersive .hub-panel-header h2{font-size:22px}
+ body.immersive .hub-panel-header small{font-size:12px}
+ body.immersive .hub-phase-list{grid-template-columns:1fr;gap:9px}
+ body.immersive .hub-phase-list .phase-button{min-height:55px;padding:8px;gap:8px}
+ body.immersive .hub-phase-list .phase-button strong{font-size:15px}
+ body.immersive .hub-phase-list .phase-button small{display:block;font-size:11px}
+ body.immersive .hub-phase-list .phase-icon{width:35px;height:35px;font-size:23px}
+ body.immersive .guide-avatar{width:80px;height:106px}
+ body.immersive .guide-panel h2{font-size:23px;margin:8px}
+ body.immersive .guide-panel p{font-size:15px;line-height:1.5}
+ body.immersive .guide-actions button,body.immersive .guide-panel .ghost{font-size:14px;padding:12px 15px}
+ body.immersive .finish-card{padding:20px}
+ body.immersive .finish-card h2{font-size:27px}
+ body.immersive .finish-card p{font-size:16px}
+ body.immersive .finish-card .big{font-size:18px;padding:12px}
+ body.immersive .finish-card .ghost{font-size:13px;padding:9px}
+}
+@media (max-height:500px) and (orientation:landscape){
+ body.immersive .game-top .mission{flex-basis:auto;order:0;padding:4px;margin-right:auto}
+ body.immersive .game-top .mission strong{font-size:14px}
+ body.immersive .game-top .mission small{font-size:9px}
+ body.immersive .game-top .target-icon{width:30px;height:30px;font-size:19px}
+ body.immersive .game-top .round{width:32px;height:32px}
+ body.immersive .game-top .ghost{padding:6px 8px;font-size:11px}
+ body.immersive .control-caption,body.immersive .hub-hint{display:none}
+ body.immersive .control{height:43px;min-width:56px;font-size:21px}
+ body.immersive .controlbar,body.immersive .hub-controls{bottom:max(8px,env(safe-area-inset-bottom))}
+ body.immersive .hub-near{bottom:max(68px,calc(env(safe-area-inset-bottom) + 56px));font-size:13px}
+ body.immersive .game-message{top:53px;font-size:12px}
+}

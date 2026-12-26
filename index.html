@@ -46,12 +46,12 @@
     <button id="hubExit" class="ghost">← Personagens</button>
     <div class="mission"><div class="target-icon">🏡</div><div><small>INFANTIL 1</small><strong>Vila dos Exploradores</strong></div></div>
     <div class="hub-score"><span aria-hidden="true">★</span> <strong id="hubStarCount">0 / 6</strong></div>
-    <button id="hubMap" class="ghost">Fases</button>
+    <button id="hubMap" class="ghost">Fases</button><button id="hubFullscreen" class="round screen-toggle" type="button" aria-label="Tela cheia">⛶</button>
   </div>
   <div class="game-window hub-window">
     <canvas id="hubCanvas" width="1280" height="720" aria-label="Vila explorável. Use as setas ou o controle para andar em quatro direções. Toque nos portais ou use E para interagir."></canvas>
     <div id="hubNotice" class="game-message" role="status" aria-live="polite"></div>
-    <div id="hubNear" class="hub-near" hidden></div>
+    <button type="button" id="hubNear" class="hub-near" hidden></button>
     <section id="hubPortal" class="hub-overlay" hidden aria-labelledby="hubPortalTitle">
       <div class="hub-panel">
         <div class="hub-panel-header"><div><small id="hubPortalProgress"></small><h2 id="hubPortalTitle"></h2></div><button class="round" id="hubPortalClose" aria-label="Fechar">×</button></div>
@@ -81,7 +81,7 @@
     <button id="exitGame" class="ghost" aria-label="Voltar às aventuras">← Aventuras</button>
     <div class="mission"><div id="targetIcon" class="target-icon"></div><div><small id="levelName"></small><strong id="missionText"></strong></div></div>
     <div class="progress"><div id="stars" class="stars" aria-label="Progresso da fase"></div><strong id="count">0 / 3</strong></div>
-    <button id="repeat" class="round" aria-label="Ouvir missão" title="Ouvir missão">🔈</button>
+    <button id="repeat" class="round" aria-label="Ouvir missão" title="Ouvir missão">🔈</button><button id="phaseFullscreen" class="round screen-toggle" type="button" aria-label="Tela cheia">⛶</button>
   </div>
   <div class="game-window">
     <canvas id="canvas" width="1280" height="720" aria-label="Jogo de plataforma. Use as setas para andar e espaço para pular, ou toque nos objetos."></canvas>

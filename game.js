@@ -1,6 +1,37 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const W=1280,H=720,GROUND=574,LENGTH=2840;
+let W=1280;const H=720,GROUND=574,LENGTH=2840;
+// The visible area adapts to the device aspect ratio without stretching sprites.
+const display=(()=>{
+ let entered=false;
+ const root=()=>document.documentElement;
+ function fullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+ function request(){const node=root(),fn=node?.requestFullscreen||node?.webkitRequestFullscreen;if(fn){try{Promise.resolve(fn.call(node)).catch(()=>{})}catch{}}}
+ function exit(){const fn=document.exitFullscreen||document.webkitExitFullscreen;if(fullscreen()&&fn){try{Promise.resolve(fn.call(document)).catch(()=>{})}catch{}}}
+ function syncButtons(){for(const id of ["phaseFullscreen","hubFullscreen"]){const b=$(id);if(b){b.textContent=fullscreen()?"↙":"⛶";b.title=fullscreen()?"Sair da tela cheia":"Tela cheia";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(fullscreen()))}}}
+ function toggle(){fullscreen()?exit():request()}
+ function ensureButtons(){
+  for(const [id,selector] of [["phaseFullscreen","#play .game-top"],["hubFullscreen","#hub .game-top"]]){
+   let b=$(id);if(!b){const bar=document.querySelector?.(selector);if(!bar)continue;b=document.createElement("button");b.id=id;b.className="round screen-toggle";b.type="button";bar.append(b)}
+   b.onclick=toggle;
+  }
+  syncButtons();
+ }
+ function enter(){document.body?.classList.add("immersive");if(!entered){entered=true;request()}syncButtons()}
+ function leave(){entered=false;document.body?.classList.remove("immersive");exit();syncButtons()}
+ function fit(canvas,height=720){
+  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return canvas.width||1280;
+  const width=Math.max(240,Math.round(height*rect.width/rect.height));
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
+  return width
+ }
+ function changes(){syncButtons();window.dispatchEvent?.(new Event("arenaresize"))}
+ document.addEventListener?.("fullscreenchange",changes);document.addEventListener?.("webkitfullscreenchange",changes);
+ return {ensureButtons,enter,leave,fit,toggle}
+})();
+window.MathArenaDisplay=display;
+display.ensureButtons();
 const animals=[
  {name:"Bolt",species:"Cachorro",emoji:"🐶"},
  {name:"Pando",species:"Panda",emoji:"🐼"},
@@ -83,11 +114,13 @@ function renderLevels(){
 function showWorlds(){renderLevels();$("worlds").hidden=false;$("worlds").scrollIntoView({behavior:"smooth",block:"start"});}
 let hubReturn=false;
 $("chooseLevel").onclick=()=>window.MathArenaHub?window.MathArenaHub.open():showWorlds();$("quickLevels").onclick=()=>{hubReturn=false;showWorlds();speak("Escolha sua aventura")};$("backCharacters").onclick=()=>{ $("worlds").hidden=true;window.scrollTo({top:0,behavior:"smooth"});};
-function back(){active=false;closePuzzle();keys.left=keys.right=false;autotarget=null;if(window.speechSynthesis)speechSynthesis.cancel();$("finish").hidden=true;$("play").hidden=true;if(hubReturn&&window.MathArenaHub){window.MathArenaHub.resume();return}$("menu").hidden=false;showWorlds()}
+function back(){active=false;closePuzzle();keys.left=keys.right=false;autotarget=null;if(window.speechSynthesis)speechSynthesis.cancel();$("finish").hidden=true;$("play").hidden=true;if(hubReturn&&window.MathArenaHub){window.MathArenaHub.resume();return}$("menu").hidden=false;display.leave();showWorlds()}
 $("exitGame").onclick=back;$("finishExit").onclick=back;
 $("repeat").onclick=()=>{if(!save.sound){save.sound=true;persist();updateSound()}speak(puzzleOpen&&levels[level].rounds?levels[level].rounds[found]?.prompt||levels[level].voice:levels[level].type==="count"?$("missionText").textContent:levels[level].voice)};
 $("replay").onclick=()=>startLevel(level);$("nextLevel").onclick=()=>level<levels.length-1?startLevel(level+1):back();
 const canvas=$("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+function resizePhase(){if($("play").hidden)return;W=display.fit(canvas,H)}
+window.addEventListener("resize",resizePhase);window.addEventListener("arenaresize",resizePhase);window.visualViewport?.addEventListener("resize",resizePhase);
 const bg=new Image();bg.src="floresta.png";
 const lake=new Image();lake.src="lago.png";
 const atlas=new Image();atlas.src="sprites.png";
@@ -156,7 +189,7 @@ function startLevel(i){
  items=(l.items||[]).map((kind,j)=>({kind,x:pos[j],y:GROUND-73,got:false,cool:0,phase:j*.7}));
  platforms=l.type==="puzzle"?[{x:260,y:GROUND-125,w:145},{x:800,y:GROUND-125,w:130},{x:1410,y:GROUND-116,w:135}]:l.type==="count"?[{x:550,y:GROUND-125,w:130},{x:1240,y:GROUND-115,w:130}]:[{x:260,y:GROUND-128,w:120},{x:700,y:GROUND-115,w:130},{x:1270,y:GROUND-128,w:150}];
  bonus=platforms.map(p=>({x:p.x+p.w/2,y:p.y-52,got:false}));
- $("menu").hidden=true;$("play").hidden=false;$("finish").hidden=true;$("exitGame").textContent=hubReturn?"← Vila":"← Aventuras";$("exitGame").setAttribute("aria-label",hubReturn?"Voltar à vila":"Voltar às aventuras");$("finishExit").textContent=hubReturn?"Voltar à vila":"Voltar às aventuras";$("levelName").textContent=worldInfo[l.world].name+" · "+l.name;$("missionText").textContent=l.mission;$("targetIcon").textContent=l.target;
+ $("menu").hidden=true;$("play").hidden=false;$("finish").hidden=true;display.enter();resizePhase();$("exitGame").textContent=hubReturn?"← Vila":"← Aventuras";$("exitGame").setAttribute("aria-label",hubReturn?"Voltar à vila":"Voltar às aventuras");$("finishExit").textContent=hubReturn?"Voltar à vila":"Voltar às aventuras";$("levelName").textContent=worldInfo[l.world].name+" · "+l.name;$("missionText").textContent=l.mission;$("targetIcon").textContent=l.target;
  $("controlHint").textContent=l.type==="puzzle"?"Toque no baú para avançar!":"Toque nas figuras para buscar!";
  updateProgress();message(l.type==="puzzle"?"Vá até o baú de descobertas!":"Toque nas figuras ou use as setas!",3.5);window.scrollTo(0,0);
  if(l.type==="count")countRound();else speak(l.voice);
@@ -270,7 +303,12 @@ function drawItem(o,l){
 }
 function backdrop(){
  const scenery=levels[level].world===1&&lake.complete&&lake.naturalWidth?lake:bg;
- if(scenery.complete&&scenery.naturalWidth){const offset=(camera*.22)%W;ctx.drawImage(scenery,-offset,0,W,H);if(offset>0){ctx.save();ctx.translate(W*2-offset,0);ctx.scale(-1,1);ctx.drawImage(scenery,0,0,W,H);ctx.restore()}}
+ if(scenery.complete&&scenery.naturalWidth){
+  const ratio=scenery.naturalWidth/(scenery.naturalHeight||scenery.height||941);
+  const tileW=Math.max(W,H*ratio),tileH=tileW/ratio,offset=(camera*.19+(tileW-W)*.5)%tileW;
+  ctx.drawImage(scenery,-offset,H-tileH,tileW,tileH);
+  if(offset+W>tileW){ctx.save();ctx.translate(tileW*2-offset,0);ctx.scale(-1,1);ctx.drawImage(scenery,0,H-tileH,tileW,tileH);ctx.restore()}
+ }
  else{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#72d5f2");g.addColorStop(1,"#d5f2af");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<8;i++)ellipse(i*180,510,140,125,"#79b660")}
  // Playable grassy meadow lip and layered earth, with natural rounded edges.
  const g=ctx.createLinearGradient(0,GROUND,0,H);g.addColorStop(0,"#7ebd43");g.addColorStop(.15,"#5c9f32");g.addColorStop(.17,"#867347");g.addColorStop(.37,"#876343");g.addColorStop(1,"#6a492d");ctx.fillStyle=g;ctx.fillRect(0,GROUND-3,W,H-GROUND+3);
@@ -311,7 +349,7 @@ function draw(){
  drawPlayer();
  for(let a of particles){ctx.globalAlpha=Math.max(0,1-a.age/a.life);star(a.x-camera,a.y,a.size,a.color)}ctx.globalAlpha=1;
  // Mini journey strip shows location without interrupting the game.
- rectRound(26,H-44,170,15,7,"#1f422c70");rectRound(29,H-41,Math.max(8,164*player.x/LENGTH),9,5,"#ffdb70");
+ 
  if(doneAt){for(let i=0;i<7;i++){star(W*.5+Math.cos(time*2+i)*170,170+Math.sin(time*2+i)*50,17,"#ffdf63")}}
 }
 let last=performance.now();

@@ -1,4 +1,4 @@
-# Math Arena Kids — versão 3.1: Vila dos Exploradores
+# Math Arena Kids — versão 3.3: Aventura em tela cheia
 
 Jogo educativo de plataforma 2D com arte em estilo 3D (2.5D), em português.
 
@@ -14,8 +14,14 @@ Nova área central original com navegação em quatro direções, eixo de salto 
 - Controles físicos compatíveis com a Gamepad API: analógico esquerdo para andar, primeiro botão para pular, segundo para interagir (dependendo do navegador/dispositivo).
 - Mapa reduzido para localização; as seis estrelas coletadas permanecem salvas no dispositivo.
 - A opção de selecionar uma fase diretamente continua disponível.
-- As fases de plataforma lateral continuam como antes. Ao entrar por um portal, a opção de retorno volta à vila.
+- As fases de plataforma lateral ocupam toda a área disponível da tela. Ao entrar por um portal, a opção de retorno volta à vila.
 - Habilidades individuais dos animais, câmera rotacionável, mundos 3D poligonais, animações quadro a quadro e outros modos permanecem propostas futuras.
+
+## Tela cheia
+
+- A vila e as fases ocupam toda a área da tela, com personagens e cenários sem esticar.
+- O jogo tenta ativar o modo tela cheia ao iniciar. Use o botão ⛶ para alternar; caso o navegador não permita, o jogo ainda ocupa a área visível da página.
+- Os controles aparecem sobre o cenário. Em celulares, a orientação horizontal oferece uma visão mais ampla das plataformas.
 
 ## Infantil 1
 
